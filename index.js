@@ -1496,6 +1496,26 @@ loaded_h_0(function (_) {
       console.error(e);
     }
   };
+  function createAdventureMap(a) {
+    // create road
+    // a.startedGame = true;
+    let level = 0;
+    for (let x = 0; x < a.Aa.width; x++) {
+      let cell = a.oa[x][Math.floor(a.Aa.height / 2)];
+      if (x > 3 && x % 6 === 0) {
+        level++;
+        let y = Math.floor(a.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
+        a.oa[x][y].cellDug = false;
+        a.oa[x][y].blink = true;
+        a.oa[x][y].mgd = 0;
+        a.oa[x][y]._isClickable = true;
+        let neighbors = getRealCellNeighbors(a, new _.Td(x, y));
+        neighbors.forEach((pos) => a.oa[pos.x][pos.y].cellDug = true);
+      }
+      cell.cellDug = true;
+      cell.isRoad = true;
+    }
+  }
   setHtmlDisplays = function (a) {
     if (!a.isDisposed()) {
       let isTitleScreen = a.IS_TITLE_SCREEN;
