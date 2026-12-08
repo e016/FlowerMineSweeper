@@ -2311,7 +2311,7 @@ class Game {
         if (noReset && chipOthers && this.oa[b][c].cellDug) {
           this.chipAwayCell({ x: b, y: c }, false, true);
         }
-        this.oa[b][c] = this.newCell();
+        this.oa[b][c] = this.newCell(this.oa[b]?.[c] ? { color: this.oa[b][c].color } : null);
       }
     }
     this.cutGrid(this.cutout);
@@ -2398,6 +2398,10 @@ class Game {
         ? mixLighten(color, Math.abs(amount))
         : mixDarken(color, amount),
     );
+  }
+  invertColor(color) {
+    color = hexToRGB(color);
+    return RGBArrayToHex(color.map((component) => 255 - component));
   }
   colorToColor(base, target, amount) {
     base = hexToRGB(base);
@@ -2559,7 +2563,7 @@ class Game {
         this.context.textAlign = "center";
         this.context.textBaseline = "alphabetic";
         this.context.fillStyle = this.fQE(
-          tile.value < 0 ? invertColor(color) : color,
+          tile.value < 0 ? this.invertColor(color) : color,
           (b.x + b.y) % 2 === 0 ? this.currentTheme[4] : this.currentTheme[5],
           b,
         );
