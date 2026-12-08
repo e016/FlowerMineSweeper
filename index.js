@@ -125,151 +125,162 @@ class Game {
       " ",
     );
   THEME_COLORS = [
-    // default
-    [
-      "#AAD751", // #9fc831
-      "#A2D149", // #9ac520
-      "#E5C29F",
-      "#D7B899",
-      "#90CAF9",
-      "#83C4F7",
-      "#578A34",
-      "#87af3a", // #8daf28
-      "#AAD751",
-      "#A2D149",
-    ],
-    // bright green
-    [
-      "#2eb845",
-      "#2caf44",
-      "#ebd098",
-      "#dec691",
-      "#90CAF9",
-      "#83C4F7",
-      "#3b8a34",
-      "#a3af3a",
-      "#2eb845",
-      "#2caf44",
-    ],
-    // snowy
-    [
-      "#deeced",
-      "#d1e4e6",
-      "#f0e9c7",
-      "#e5dfbd",
-      "#90CAF9",
-      "#83C4F7",
-      "#75898a",
-      "#87af3a",
-      "#AAD751",
-      "#A2D149",
-    ],
-    // night
-    [
-      "#494351",
-      "#443e4c",
-      "#432c68",
-      "#3d285d",
-      "#90CAF9",
-      "#83C4F7",
-      "#262428",
-      "#7850c5",
-      "#494351",
-      "#443e4c",
-    ],
+      // default
+      [
+        "#AAD751", // #9fc831
+        "#A2D149", // #9ac520
+        "#E5C29F",
+        "#D7B899",
+        "#90CAF9",
+        "#83C4F7",
+        "#578A34",
+        "#4a752c",
+        "#87af3a", // #8daf28
+        "#AAD751",
+        "#A2D149",
+      ],
+      // bright green
+      [
+        "#2eb845",
+        "#2caf44",
+        "#ebd098",
+        "#dec691",
+        "#90CAF9",
+        "#83C4F7",
+        "#3b8934",
+        "#33762d",
+        "#a3af3a",
+        "#2eb845",
+        "#2caf44",
+      ],
+      // snowy
+      [
+        "#deeced",
+        "#d1e4e6",
+        "#f0e9c7",
+        "#e5dfbd",
+        "#90CAF9",
+        "#83C4F7",
+        "#879fa1",
+        "#75898a",
+        "#87af3a",
+        "#AAD751",
+        "#A2D149",
+      ],
+      // night
+      [
+        "#494351",
+        "#443e4c",
+        "#432c68",
+        "#3d285d",
+        "#90CAF9",
+        "#83C4F7",
+        "#2c2730",
+        "#262428",
+        "#7850c5",
+        "#494351",
+        "#443e4c",
+      ],
 
-    // rocks (unfinished)
-    [
-      "#6d7374",
-      "#666c6d",
-      "#3f3e42",
-      "#27292b",
-      "#90CAF9",
-      "#83C4F7",
-      "#4b4b4b",
-      "#c8c8c8",
-      "#6d7374",
-      "#666c6d",
-    ],
-    // beach
-    [
-      "#f2d78c",
-      "#eccd79",
-      "#b0b0b0",
-      "#acacac",
-      "#90CAF9",
-      "#83C4F7",
-      "#725e1d",
-      "#af843a",
-      "#E5C29F",
-      "#D7B899",
-    ],
-    // fall
-    [
-      "#ed853b",
-      "#e88030",
-      "#E5C29F",
-      "#D7B899",
-      "#90CAF9",
-      "#83C4F7",
-      "#8e4f11",
-      "#af783a",
-      "#ed853b",
-      "#e88030",
-    ],
-    // spring
-    [
-      "#e5a9c7",
-      "#df9fbe",
-      "#E5C29F",
-      "#D7B899",
-      "#90CAF9",
-      "#83C4F7",
-      "#924575",
-      "#d26dbd",
-      "#e5a9c7",
-      "#df9fbe",
-    ],
-    // 10
-    [
-      "#ecefe1",
-      "#e4e7d4",
-      "#fee3b3",
-      "#f8dcac",
-      "#90CAF9",
-      "#83C4F7",
-      "#949494",
-      "#b6d848",
-      "#ebeee0",
-      "#d9ddce",
-    ],
-    // 11
-    [
-      "#071d07",
-      "#051505",
-      "#180f07",
-      "#110c07",
-      "#021322",
-      "#020e18",
-      "#1d2e12",
-      "#87af3a",
-      "#071d07",
-      "#051505",
-    ],
-    // 100
-    [
-      "#0c222f",
-      "#06202f",
-      "#3f4f50",
-      "#394647",
-      "#90CAF9",
-      "#83C4F7",
-      "#07131a",
-      "#00ffff",
-      "#0c222f",
-      "#06202f",
-    ],
-  ];
+      // rocks (unfinished)
+      [
+        "#6d7374",
+        "#666c6d",
+        "#3f3e42",
+        "#27292b",
+        "#90CAF9",
+        "#83C4F7",
+        "#4b4b4b",
+        "#3f3f3f",
+        "#c8c8c8",
+        "#6d7374",
+        "#666c6d",
+      ],
+      // beach
+      [
+        "#f2d78c",
+        "#eccd79",
+        "#b0b0b0",
+        "#acacac",
+        "#90CAF9",
+        "#83C4F7",
+        "#977b26",
+        "#725e1d",
+        "#af843a",
+        "#E5C29F",
+        "#D7B899",
+      ],
+      // fall
+      [
+        "#ed853b",
+        "#e88030",
+        "#E5C29F",
+        "#D7B899",
+        "#90CAF9",
+        "#83C4F7",
+        "#a34f1f",
+        "#8e4311",
+        "#af783a",
+        "#ed853b",
+        "#e88030",
+      ],
+      // spring
+      [
+        "#e5a9c7",
+        "#df9fbe",
+        "#E5C29F",
+        "#D7B899",
+        "#90CAF9",
+        "#83C4F7",
+        "#924575",
+        "#853c69",
+        "#d26dbd",
+        "#e5a9c7",
+        "#df9fbe",
+      ],
+      // 10
+      [
+        "#ecefe1",
+        "#e4e7d4",
+        "#fee3b3",
+        "#f8dcac",
+        "#90CAF9",
+        "#83C4F7",
+        "#949494",
+        "#747474",
+        "#b6d848",
+        "#ebeee0",
+        "#d9ddce",
+      ],
+      // 11
+      [
+        "#071d07",
+        "#051505",
+        "#180f07",
+        "#070503",
+        "#021322",
+        "#020e18",
+        "#1a2910",
+        "#131f0c",
+        "#87af3a",
+        "#071d07",
+        "#051505",
+      ],
+      // 100
+      [
+        "#0c222f",
+        "#06202f",
+        "#3f4f50",
+        "#394647",
+        "#90CAF9",
+        "#83C4F7",
+        "#07131a",
+        "#050f14",
+        "#00ffff",
+        "#0c222f",
+        "#06202f",
+      ],
+    ];
   SOUNDS = {
     winner_music: new Audio("audio/win.wav"),
     lose_music: new Audio("audio/lose.wav"),
@@ -2497,8 +2508,8 @@ class Game {
       case "GRASS":
         this.context.fillStyle =
           (b.x + b.y) % 2 === 0
-            ? this.fQE(this.currentTheme[0], this.currentTheme[8], b)
-            : this.fQE(this.currentTheme[1], this.currentTheme[9], b);
+            ? this.fQE(this.currentTheme[0], this.currentTheme[9], b)
+            : this.fQE(this.currentTheme[1], this.currentTheme[10], b);
         this.eQE(b, tile);
         if (this.powerup && b.equals(this.Ab)) {
           this.context.drawImage(
@@ -2516,7 +2527,7 @@ class Game {
             ? this.fQE(this.currentTheme[2], this.currentTheme[4], b)
             : this.fQE(this.currentTheme[3], this.currentTheme[5], b);
         this.eQE(b, tile);
-        this.context.strokeStyle = this.currentTheme[7];
+        this.context.strokeStyle = this.currentTheme[8];
         let k = Math.round(this.cellSize * 0.08) / 2;
         if (isTen) {
           this.context.strokeRect(
@@ -2735,7 +2746,7 @@ class Game {
   }
   renderTopBar() {
     this.context.setTransform(1, 0, 0, 1, 0, 0);
-    this.context.fillStyle = this.currentTheme[6];
+    this.context.fillStyle = this.currentTheme[7];
     this.context.fillRect(0, 0, this.canvas.width, 60);
 
     let symbolWidth = 38;
@@ -2850,7 +2861,7 @@ class Game {
               this.isTileAdjacentNine(new Point(b, c))
             ) &&
             this.drawCell(new Point(b, c));
-      this.context.fillStyle = this.currentTheme[7];
+      this.context.fillStyle = this.currentTheme[8];
       b = Math.round(this.cellSize * 0.08);
 
       for (c = 0; c < renderWidth; c++)
