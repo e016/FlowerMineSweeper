@@ -326,6 +326,80 @@ class Game {
     DIG_REVEAL_NEG_SEVEN: new Audio("audio/-7.wav"),
     DIG_REVEAL_NEG_EIGHT: new Audio("audio/-8.wav"),
   };
+  ADVENTURE_MAPS = [
+    [
+      {
+        name: "Flower Pot",
+        mineCount: 4,
+        width: 7,
+        height: 7,
+        powerups: 0,
+        theme: 0,
+      },
+      {
+        name: "Greenhouse",
+        mineCount: 6,
+        width: 8,
+        height: 8,
+        powerups: 1,
+        theme: 0,
+      },
+      {
+        name: "First Customer",
+        mineCount: 10,
+        width: 10,
+        height: 8,
+        powerups: 1,
+        theme: 1,
+      },
+      {
+        name: "Backyard's Revenge",
+        mineCount: 15,
+        width: 9,
+        height: 13,
+        theme: 1,
+      },
+      {
+        name: "Half The Acre",
+        mineCount: 50,
+        width: 20,
+        height: 16,
+        theme: 2,
+      },
+      {
+        name: "Novice Patio",
+        mineCount: 40,
+        width: 18,
+        height: 14,
+        powerups: 3,
+        theme: 2,
+      },
+      {
+        name: "Sun's Set",
+        mineCount: 88,
+        width: 20,
+        height: 16,
+        powerups: 3,
+        theme: 3,
+      },
+      {
+        name: "Midnight Gardening",
+        mineCount: 88,
+        width: 20,
+        height: 16,
+        powerups: 3,
+        theme: 3,
+      },
+      {
+        name: "????SWEEPER",
+        mineCount: 35,
+        width: 20,
+        height: 16,
+        powerups: 0,
+        theme: 0,
+      },
+    ],
+  ];
   SET_TIMEOUT(action, time) {
     return window.setTimeout(action, time);
   }
@@ -773,7 +847,7 @@ class Game {
     if (willShow && this.didWin && this.adventure) {
       this.adventure.coins = this.coins;
       this.adventure.powerups = this.powerups;
-      this.adventure.level++;
+      !this.adventure.endless && this.adventure.level++;
     }
   }
   checkButtons(clientX, clientY) {
@@ -815,6 +889,14 @@ class Game {
           });
           this.Da = this.oa[g.x][g.y].value;
         }
+      }
+    }  else if (this.adventure?.level < 1) {
+      var g = this.getCellFromPixelPosition(clientX, clientY);
+      if (g !== null && this.oa[g.x][g.y]._isClickable) {
+        this.adventure.lastLevel++;
+        this.adventure.level = this.adventure.lastLevel;
+        this.setAdventureLevel();
+        this.reset();
       }
     } else if (this.Ij)
       this.Va === 0 && (digging || this.isMobile())
@@ -1060,6 +1142,10 @@ class Game {
     this.playSound("RESET_TEN");
   }
   Xg() {
+    if (this.didWin && this.adventure && !this.adventure.endless && this.adventure.level > 0) {
+      this.adventure.lastLevel = this.adventure.level - 1;
+      this.adventure.level = 0;
+    }
     return this.reset();
   }
   keepBoardInBounds() {
@@ -2326,6 +2412,9 @@ class Game {
       }
     }
     this.cutGrid(this.cutout);
+    if (this.adventure?.level < 1) {
+        this.createAdventureMap();
+    }
   };
   isTileNine(b) {
     return (
@@ -2426,7 +2515,7 @@ class Game {
     var c =
         (b.equals(this.Ab) ||
           (this.IS_TITLE_SCREEN &&
-            this.TITLE_SCREEN_PAGE === "endless" &&
+            (this.TITLE_SCREEN_PAGE === "endless" || this.TITLE_SCREEN_PAGE === "adventure") &&
             this.Da === tile.value)) &&
         (!cellDug || tile.mineCount !== 0) &&
         tile.enabled,
@@ -2990,8 +3079,12 @@ class Game {
           drawText("PLAY", 15, 12);
           break;
         case "adventure":
-          drawText("Not yet...", 8.5, 6);
-          drawText("Coming Soon!", 8.5, 7);
+          drawText("Let's go on an adventure!", 8.5, 3);
+          drawText("There are ten stages,", 8.5, 4);
+          drawText("can you beat them?", 8.5, 5);
+
+          drawText("DIFFICULTY", 8, 8);
+          drawText("PLAY", 15, 12);
           break;
       }
     }
@@ -3260,7 +3353,7 @@ class Game {
     this.context.fill();
     this.context.fillStyle = "#FFF";
     this.context.fillText(
-      this.didWin ? "Play Again" : "Try Again",
+      this.didWin ? this.adventure ? "Continue" : "Play Again" : "Try Again",
       startingX + totalWidth / 2,
       startingY + backgroundHeight + margin + buttonHeight / 2,
     );
@@ -3323,14 +3416,6 @@ class Game {
           this.digTileForTitleSceen(16, 12, "i", "credits");
           break;
         case "adventure":
-          this.MODE = this.TITLE_SCREEN_PAGE;
-          this.digTileForTitleSceen(1, 12, "<", "main");
-          for (let b = 4; b < 14; b++) {
-            for (let c = 5; c < 9; c++) {
-              this.digTileForTitleSceen(b, c, 0);
-            }
-          }
-          break;
         case "endless":
           this.MODE = this.TITLE_SCREEN_PAGE;
           this.digTileForTitleSceen(1, 12, "<", "main");
@@ -3386,12 +3471,13 @@ class Game {
     this.adventure =
       this.MODE && this.MODE !== "free"
         ? {
-            episode: 0,
-            level: 1,
-            powerups: [],
-            coins: 0,
-            endless: this.MODE === "endless",
-          }
+              episode: 0,
+              level: this.adventure?.level ?? (this.MODE !== "endless" ? 0 : 1),
+              lastLevel: this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 0 : 1),
+              powerups: [],
+              coins: this.adventure?.coins || 0,
+              endless: this.MODE === "endless",
+            }
         : null;
   }
   setFreePlaySettings() {
@@ -3459,9 +3545,18 @@ class Game {
   }
   setAdventureLevel() {
     if (this.adventure) {
-      let adventureLevel = this.adventure.endless
+      let adventureLevel = this.adventure.level < 1 ? {
+          name: "Map",
+          level: 0,
+          lastLevel: this.adventure?.lastLevel,
+          mineCount: 0,
+          width: 60,
+          height: 14,
+          theme: 0,
+          isMap: true,
+        } : this.adventure.endless
         ? this.getEndlessLevel(this.adventure, +this.Da)
-        : adventureMaps[this.adventure.episode][this.adventure.level];
+        : this.ADVENTURE_MAPS[this.adventure.episode][this.adventure.level];
       this.currentTheme = this.THEME_COLORS[adventureLevel.theme];
       //document.querySelector(".NWJp1d").style.backgroundColor = this.currentTheme[6];
       console.log(adventureLevel.name);
@@ -3470,6 +3565,27 @@ class Game {
       this.totalPowerupCount =
         adventureLevel.powerups ??
         Math.ceil((this.Aa.width * this.Aa.height) / 50);
+    }
+  }
+  createAdventureMap() {
+    // create road
+    // a.startedGame = true;
+    let level = 0;
+    for (let x = 0; x < this.Aa.width; x++) {
+      let cell = this.oa[x][Math.floor(this.Aa.height / 2)];
+      if (x > 3 && x % 6 === 0) {
+        level++;
+        let y = Math.floor(this.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
+        let thisLevel = Math.max(this.adventure.lastLevel + 1, 1);
+        this.oa[x][y].cellDug = level < thisLevel;
+        this.oa[x][y].blink = true;
+        this.oa[x][y].mgd = 0;
+        this.oa[x][y]._isClickable = level === thisLevel;
+        let neighbors = this.getRealCellNeighbors(new Point(x, y));
+        neighbors.forEach((pos) => this.oa[pos.x][pos.y].cellDug = true);
+      }
+      cell.cellDug = true;
+      cell.isRoad = true;
     }
   }
 }
