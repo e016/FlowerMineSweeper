@@ -1167,19 +1167,21 @@ class Game {
   loop(a) {
     let firstParam = a;
     if (this.jd && !this.closed) {
-      if (this.keysPressed[87]) {
-        this.cameraPan.y += 5;
+      if (!this.adventure || this.adventure.endless) {
+        if (this.keysPressed[87]) {
+          this.cameraPan.y += 5;
+        }
+        if (this.keysPressed[83]) {
+          this.cameraPan.y -= 5;
+        }
+        if (this.keysPressed[65]) {
+          this.cameraPan.x += 5;
+        }
+        if (this.keysPressed[68]) {
+          this.cameraPan.x -= 5;
+        }
+        this.keepBoardInBounds();
       }
-      if (this.keysPressed[83]) {
-        this.cameraPan.y -= 5;
-      }
-      if (this.keysPressed[65]) {
-        this.cameraPan.x += 5;
-      }
-      if (this.keysPressed[68]) {
-        this.cameraPan.x -= 5;
-      }
-      this.keepBoardInBounds();
       if (this.pixelPosition) {
         this.Ab = this.getCellFromPixelPosition(
           this.pixelPosition.x,
@@ -1311,7 +1313,7 @@ class Game {
     this.didWin
       ? this.Ea.push(
           (0, this.SET_TIMEOUT)(() => {
-            this.SOUNDS.win_water_harp.play();
+            this.playSound("win_water_harp");
             this.Yb = 800;
           }, 10),
         )
