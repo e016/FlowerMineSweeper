@@ -847,7 +847,9 @@ class Game {
     if (willShow && this.didWin && this.adventure) {
       this.adventure.coins = this.coins;
       this.adventure.powerups = this.powerups;
-      !this.adventure.endless && this.adventure.level++;
+      console.log(this.adventure.level, this.adventure.lastLevel);
+      !this.adventure.endless ? this.adventure.lastLevel++ : this.adventure.level++;
+      console.log(this.adventure.level, this.adventure.lastLevel);
     }
   }
   checkButtons(clientX, clientY) {
@@ -893,7 +895,7 @@ class Game {
     }  else if (this.adventure?.level < 1) {
       var g = this.getCellFromPixelPosition(clientX, clientY);
       if (g !== null && this.oa[g.x][g.y]._isClickable) {
-        this.adventure.lastLevel++;
+        //this.adventure.lastLevel++;
         this.adventure.level = this.adventure.lastLevel;
         this.setAdventureLevel();
         this.reset();
@@ -1143,7 +1145,7 @@ class Game {
   }
   Xg() {
     if (this.didWin && this.adventure && !this.adventure.endless && this.adventure.level > 0) {
-      this.adventure.lastLevel = this.adventure.level - 1;
+      //this.adventure.lastLevel = this.adventure.level - 1;
       this.adventure.level = 0;
     }
     return this.reset();
@@ -3475,7 +3477,7 @@ class Game {
         ? {
               episode: 0,
               level: this.adventure?.level ?? (this.MODE !== "endless" ? 0 : 1),
-              lastLevel: this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 0 : 1),
+              lastLevel: this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 1 : 1),
               powerups: [],
               coins: this.adventure?.coins || 0,
               endless: this.MODE === "endless",
@@ -3547,6 +3549,7 @@ class Game {
   }
   setAdventureLevel() {
     if (this.adventure) {
+      console.warn(this.adventure.level, this.adventure?.lastLevel);
       let adventureLevel = this.adventure.level < 1 ? {
           name: "Map",
           level: 0,
@@ -3558,7 +3561,7 @@ class Game {
           isMap: true,
         } : this.adventure.endless
         ? this.getEndlessLevel(this.adventure, +this.Da)
-        : this.ADVENTURE_MAPS[this.adventure.episode][this.adventure.level];
+        : this.ADVENTURE_MAPS[this.adventure.episode][this.adventure.level - 1];
       this.currentTheme = this.THEME_COLORS[adventureLevel.theme];
       //document.querySelector(".NWJp1d").style.backgroundColor = this.currentTheme[6];
       console.log(adventureLevel.name);
@@ -3578,7 +3581,7 @@ class Game {
       if (x > 3 && x % 6 === 0) {
         level++;
         let y = Math.floor(this.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
-        let thisLevel = Math.max(this.adventure.lastLevel + 1, 1);
+        let thisLevel = Math.max(this.adventure.lastLevel, 1);
         this.oa[x][y].cellDug = level < thisLevel;
         this.oa[x][y].blink = true;
         this.oa[x][y].mgd = 0;
