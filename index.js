@@ -739,6 +739,10 @@ class Game {
     return new Promise((resolve) => {
       var b = this.getDevicePixelRatio();
       var c = this.Qe[2];
+
+      let mapWidth = this.adventure?.level < 1 ? 18 : this.Aa.width,
+      mapHeight = this.adventure?.level < 1 ? 14 : this.Aa.height;
+
       this.qc = new Rectangle(
         this.canvas.offsetWidth,
         this.canvas.offsetHeight,
@@ -751,17 +755,17 @@ class Game {
       let e = this.qc.height - 60 - 40;
       c = (d * e) / c;
       this.cellSize = Math.min(
-        Math.floor(d / this.Aa.width),
-        Math.floor(e / this.Aa.height),
+        Math.floor(d / mapWidth),
+        Math.floor(e / mapHeight),
       );
       this.canvas.width = this.qc.width * b;
       this.canvas.height = this.qc.height * b;
       console.log(this.qc);
       this.cellSize *= b;
       this.Ca = new Rectangle(
-        Math.ceil((this.canvas.width - this.Aa.width * this.cellSize) / 2),
+        Math.ceil((this.canvas.width - mapWidth * this.cellSize) / 2),
         Math.ceil(
-          (this.canvas.height + 60 - this.Aa.height * this.cellSize) / 2,
+          (this.canvas.height + 60 - mapHeight * this.cellSize) / 2,
         ),
       );
       this.buttonRadius = Math.max(25, this.cellSize / 2);
@@ -2156,7 +2160,7 @@ class Game {
     }
   }
   resetState() {
-    this.cameraPan = new Point(0, 0);
+    this.cameraPan = new Point(this.adventure && !this.adventure?.endless ? (this.adventure.lastLevel - 1) * this.cellSize * -6 : 0, 0);
     this.cameraZoom = 1;
     this.powerups = this.adventure ? this.adventure.powerups : this.powerups;
     this.coins = this.adventure ? this.adventure.coins : this.coins;
