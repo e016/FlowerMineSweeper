@@ -482,7 +482,7 @@ class Game {
     this.Qe[3] = 360;
     this.keysPressed = {};
     this.isMobile()
-      ? (this.canvas.addEventListener("touchstart", (b) => this.roa(b)),
+      ? (this.canvas.addEventListener("touchstart", (b) => this._onTouchClick(b)),
         this.canvas.addEventListener("touchmove", (b) => {
           this.closed ||
             (b.preventDefault(),
@@ -502,7 +502,7 @@ class Game {
           new window.ResizeObserver(() => {
             this.resizeWindow();
           }).observe(this.canvas))
-      : (this.canvas.addEventListener("mousedown", (b) => this.Tc(b)),
+      : (this.canvas.addEventListener("mousedown", (b) => this._onMouseClick(b)),
         this.canvas.addEventListener("mouseup", (b) => {
           this.closed ||
             (b.preventDefault(),
@@ -727,7 +727,7 @@ class Game {
     this.startTime = Date.now();
   }
   getDevicePixelRatio = function () {
-    return 1;
+    return window.devicePixelRatio ?? 1;
     var a, b;
     return Math.min(
       2,
@@ -813,14 +813,14 @@ class Game {
       }, 200);
     }
   }
-  roa(a) {
+  _onTouchClick(a) {
     this.closed ||
       (this.B5a(),
       a.target === this.canvas && a.preventDefault(),
       (a = new Point(a.clientX, a.clientY - 60)),
       this.onClick(a.x, a.y));
   }
-  Tc(a) {
+  _onMouseClick(a) {
     this.closed ||
       (this.B5a(),
       a.preventDefault(),
@@ -831,7 +831,7 @@ class Game {
           : a.button === 1 && (this.readyToChord = true),
       this.onClick(a.offsetX, a.offsetY));
   }
-  VPE(b) {
+  cellCoordinateToPixelCoordinate(b) {
     var c = new Point();
     c.x = b.x * this.cellSize;
     c.y = b.y * this.cellSize;
@@ -967,30 +967,33 @@ class Game {
                   (clickingTen
                     ? ((this.tenTimer = 0), this.moveTen(g))
                     : this.userDigCells(g)));
-        if (
-          this.countOpenCells() <= this.totalMineCount + (this.nine ? 0 : 0) &&
+        this.checkIfWonGame();
+        
+        this.Qc = 0;
+        this.Lc = true;
+      }
+    }
+  }
+  checkIfWonGame() {
+    if (
+          this.countOpenCells() <= this.totalMineCount &&
           !this.Ij
         ) {
           this.lastTenClicked = this.Mb;
           this.tenTimer = 0;
           this.didWin = true;
           this.endGame();
-          clientX = this.Mb;
           if (
             this.highScores[this.difficulty] < 0 ||
-            clientX < this.highScores[this.difficulty]
+            this.Mb < this.highScores[this.difficulty]
           )
-            this.highScores[this.difficulty] = clientX;
+            this.highScores[this.difficulty] = this.Mb;
           this.Ea.push(
             (0, this.SET_TIMEOUT)(() => {
               this.NPE();
             }, 800),
           );
         }
-        this.Qc = 0;
-        this.Lc = true;
-      }
-    }
   }
   NPE = function () {
     this.Wb = 0;
@@ -1690,7 +1693,7 @@ class Game {
     }
     this.playSound("UNPLANT_FLAG");
     b = {
-      pos: this.VPE(b),
+      pos: this.cellCoordinateToPixelCoordinate(b),
       Fe: new Point(Math.random() * 2 * 10 - 10, Math.random() * -30),
       angle: 0,
       V_: Math.random() * 2 * 20 - 20,
@@ -2138,7 +2141,7 @@ class Game {
   };
   $PE(b) {
     for (let d = 0; d < 10; d++) {
-      var c = this.VPE(b);
+      var c = this.cellCoordinateToPixelCoordinate(b);
       c = new Point(
         c.x + Math.random() * this.cellSize,
         c.y + Math.random() * this.cellSize,
@@ -2264,7 +2267,7 @@ class Game {
       cellDug = this.oa[coordinate.x][coordinate.y].cellDug;
     }
     this.wb.push({
-      pos: this.VPE(coordinate),
+      pos: this.cellCoordinateToPixelCoordinate(coordinate),
       Fe: isMine
         ? new Point(0, -30)
         : new Point(Math.random() * 2 * 10 - 10, Math.random() * -20),
@@ -3501,6 +3504,7 @@ class Game {
         this.oa[x][y].mgd = 0;
         this.oa[x][y]._isClickable = level === thisLevel;
         if (level < thisLevel) {
+          this.oa[x][y].mineCount = 1;
           this.oa[x][y].value = Math.floor(x / 6);
         }
         let neighbors = this.getRealCellNeighbors(new Point(x, y));
