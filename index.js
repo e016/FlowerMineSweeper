@@ -125,162 +125,162 @@ class Game {
       " ",
     );
   THEME_COLORS = [
-      // default
-      [
-        "#AAD751", // #9fc831
-        "#A2D149", // #9ac520
-        "#E5C29F",
-        "#D7B899",
-        "#90CAF9",
-        "#83C4F7",
-        "#578A34",
-        "#4a752c",
-        "#87af3a", // #8daf28
-        "#AAD751",
-        "#A2D149",
-      ],
-      // bright green
-      [
-        "#2eb845",
-        "#2caf44",
-        "#ebd098",
-        "#dec691",
-        "#90CAF9",
-        "#83C4F7",
-        "#3b8934",
-        "#33762d",
-        "#a3af3a",
-        "#2eb845",
-        "#2caf44",
-      ],
-      // snowy
-      [
-        "#deeced",
-        "#d1e4e6",
-        "#f0e9c7",
-        "#e5dfbd",
-        "#90CAF9",
-        "#83C4F7",
-        "#879fa1",
-        "#75898a",
-        "#87af3a",
-        "#AAD751",
-        "#A2D149",
-      ],
-      // night
-      [
-        "#494351",
-        "#443e4c",
-        "#432c68",
-        "#3d285d",
-        "#90CAF9",
-        "#83C4F7",
-        "#2c2730",
-        "#262428",
-        "#7850c5",
-        "#494351",
-        "#443e4c",
-      ],
+    // default
+    [
+      "#AAD751", // #9fc831
+      "#A2D149", // #9ac520
+      "#E5C29F",
+      "#D7B899",
+      "#90CAF9",
+      "#83C4F7",
+      "#578A34",
+      "#4a752c",
+      "#87af3a", // #8daf28
+      "#AAD751",
+      "#A2D149",
+    ],
+    // bright green
+    [
+      "#2eb845",
+      "#2caf44",
+      "#ebd098",
+      "#dec691",
+      "#90CAF9",
+      "#83C4F7",
+      "#3b8934",
+      "#33762d",
+      "#a3af3a",
+      "#2eb845",
+      "#2caf44",
+    ],
+    // snowy
+    [
+      "#deeced",
+      "#d1e4e6",
+      "#f0e9c7",
+      "#e5dfbd",
+      "#90CAF9",
+      "#83C4F7",
+      "#879fa1",
+      "#75898a",
+      "#87af3a",
+      "#AAD751",
+      "#A2D149",
+    ],
+    // night
+    [
+      "#494351",
+      "#443e4c",
+      "#432c68",
+      "#3d285d",
+      "#90CAF9",
+      "#83C4F7",
+      "#2c2730",
+      "#262428",
+      "#7850c5",
+      "#494351",
+      "#443e4c",
+    ],
 
-      // rocks (unfinished)
-      [
-        "#6d7374",
-        "#666c6d",
-        "#3f3e42",
-        "#27292b",
-        "#90CAF9",
-        "#83C4F7",
-        "#4b4b4b",
-        "#3f3f3f",
-        "#c8c8c8",
-        "#6d7374",
-        "#666c6d",
-      ],
-      // beach
-      [
-        "#f2d78c",
-        "#eccd79",
-        "#b0b0b0",
-        "#acacac",
-        "#90CAF9",
-        "#83C4F7",
-        "#977b26",
-        "#725e1d",
-        "#af843a",
-        "#E5C29F",
-        "#D7B899",
-      ],
-      // fall
-      [
-        "#ed853b",
-        "#e88030",
-        "#E5C29F",
-        "#D7B899",
-        "#90CAF9",
-        "#83C4F7",
-        "#a34f1f",
-        "#8e4311",
-        "#af783a",
-        "#ed853b",
-        "#e88030",
-      ],
-      // spring
-      [
-        "#e5a9c7",
-        "#df9fbe",
-        "#E5C29F",
-        "#D7B899",
-        "#90CAF9",
-        "#83C4F7",
-        "#924575",
-        "#853c69",
-        "#d26dbd",
-        "#e5a9c7",
-        "#df9fbe",
-      ],
-      // 10
-      [
-        "#ecefe1",
-        "#e4e7d4",
-        "#fee3b3",
-        "#f8dcac",
-        "#90CAF9",
-        "#83C4F7",
-        "#949494",
-        "#747474",
-        "#b6d848",
-        "#ebeee0",
-        "#d9ddce",
-      ],
-      // 11
-      [
-        "#071d07",
-        "#051505",
-        "#180f07",
-        "#070503",
-        "#021322",
-        "#020e18",
-        "#1a2910",
-        "#131f0c",
-        "#87af3a",
-        "#071d07",
-        "#051505",
-      ],
-      // 100
-      [
-        "#0c222f",
-        "#06202f",
-        "#3f4f50",
-        "#394647",
-        "#90CAF9",
-        "#83C4F7",
-        "#07131a",
-        "#050f14",
-        "#00ffff",
-        "#0c222f",
-        "#06202f",
-      ],
-    ];
+    // rocks (unfinished)
+    [
+      "#6d7374",
+      "#666c6d",
+      "#3f3e42",
+      "#27292b",
+      "#90CAF9",
+      "#83C4F7",
+      "#4b4b4b",
+      "#3f3f3f",
+      "#c8c8c8",
+      "#6d7374",
+      "#666c6d",
+    ],
+    // beach
+    [
+      "#f2d78c",
+      "#eccd79",
+      "#b0b0b0",
+      "#acacac",
+      "#90CAF9",
+      "#83C4F7",
+      "#977b26",
+      "#725e1d",
+      "#af843a",
+      "#E5C29F",
+      "#D7B899",
+    ],
+    // fall
+    [
+      "#ed853b",
+      "#e88030",
+      "#E5C29F",
+      "#D7B899",
+      "#90CAF9",
+      "#83C4F7",
+      "#a34f1f",
+      "#8e4311",
+      "#af783a",
+      "#ed853b",
+      "#e88030",
+    ],
+    // spring
+    [
+      "#e5a9c7",
+      "#df9fbe",
+      "#E5C29F",
+      "#D7B899",
+      "#90CAF9",
+      "#83C4F7",
+      "#924575",
+      "#853c69",
+      "#d26dbd",
+      "#e5a9c7",
+      "#df9fbe",
+    ],
+    // 10
+    [
+      "#ecefe1",
+      "#e4e7d4",
+      "#fee3b3",
+      "#f8dcac",
+      "#90CAF9",
+      "#83C4F7",
+      "#949494",
+      "#747474",
+      "#b6d848",
+      "#ebeee0",
+      "#d9ddce",
+    ],
+    // 11
+    [
+      "#071d07",
+      "#051505",
+      "#180f07",
+      "#070503",
+      "#021322",
+      "#020e18",
+      "#1a2910",
+      "#131f0c",
+      "#87af3a",
+      "#071d07",
+      "#051505",
+    ],
+    // 100
+    [
+      "#0c222f",
+      "#06202f",
+      "#3f4f50",
+      "#394647",
+      "#90CAF9",
+      "#83C4F7",
+      "#07131a",
+      "#050f14",
+      "#00ffff",
+      "#0c222f",
+      "#06202f",
+    ],
+  ];
   SOUNDS = {
     winner_music: new Audio("audio/win.wav"),
     lose_music: new Audio("audio/lose.wav"),
@@ -330,47 +330,47 @@ class Game {
     [
       {
         name: "Flower Pot",
-        mineCount: 4,
-        width: 7,
-        height: 7,
+        mineCount: [1, 2, 3, 4, 5],
+        width: [5, 6, 7, 7, 8],
+        height: [5, 6, 7, 7, 8],
         powerups: 0,
         theme: 0,
       },
       {
         name: "Greenhouse",
-        mineCount: 6,
-        width: 8,
-        height: 8,
+        mineCount: [3, 5, 6, 6, 7],
+        width: [8, 8, 9, 10, 11],
+        height: [8, 8, 9, 9, 10],
         powerups: 1,
         theme: 0,
       },
       {
         name: "First Customer",
-        mineCount: 10,
-        width: 10,
-        height: 8,
+        mineDensity: [0.1, 0.12, 0.16, 0.17, 0.2],
+        width: [10, 9, 12, 11, 13],
+        height: [8, 7, 10, 9, 12],
         powerups: 1,
         theme: 1,
       },
       {
         name: "Backyard's Revenge",
-        mineCount: 15,
-        width: 9,
-        height: 13,
+        mineDensity: [0.11, 0.13, 0.16, 0.18, 0.2],
+        width: [9, 10, 10, 11, 11],
+        height: [12, 12, 13, 13, 14],
         theme: 1,
       },
       {
-        name: "Half The Acre",
-        mineCount: 50,
-        width: 20,
-        height: 16,
+        name: "Lawnmower Paradise",
+        mineCount: [15, 17, 18, 20, 22],
+        width: [12, 14, 12, 12, 13],
+        height: [10, 12, 14, 15, 15],
         theme: 2,
       },
       {
-        name: "Novice Patio",
-        mineCount: 40,
-        width: 18,
-        height: 14,
+        name: "Field Patio",
+        mineDensity: [0.13, 0.16, 0.18, 0.2, 0.22],
+        width: [11, 11, 11, 11, 11],
+        height: [13, 13, 13, 13, 13],
         powerups: 3,
         theme: 2,
       },
@@ -392,9 +392,9 @@ class Game {
       },
       {
         name: "????SWEEPER",
-        mineCount: 35,
-        width: 20,
-        height: 16,
+        mineCount: 40,
+        width: 18,
+        height: 14,
         powerups: 0,
         theme: 0,
       },
@@ -452,19 +452,19 @@ class Game {
     this.canvas = document.getElementById("canvas");
     this.context = this.canvas.getContext("2d");
     this.powerup = null;
-    this.Da = 2;
+    this.difficulty = 2;
     // cellSize
     this.Ud[1] = 45;
     this.Ud[2] = 30;
     this.Ud[3] = 25;
-    this.cellSize = this.Ud[this.Da];
-    this.trueCellSize = this.Ud[this.Da];
+    this.cellSize = this.Ud[this.difficulty];
+    this.trueCellSize = this.Ud[this.difficulty];
     // mine count values
     this.Bd[1] = 10;
     this.Bd[2] = this.isMobile() ? 35 : 40;
     this.Bd[3] = this.isMobile() ? 75 : 99;
     // usable mine count
-    this.totalMineCount = this.Bd[this.Da];
+    this.totalMineCount = this.Bd[this.difficulty];
     this.doubleMines = 0;
     this.antiMines = 0;
     // board sizes
@@ -472,7 +472,7 @@ class Game {
     this.od[2] = new Rectangle(18, 14);
     this.od[3] = new Rectangle(24, 20);
     // board size (used)
-    this.Aa = this.od[this.Da];
+    this.Aa = this.od[this.difficulty];
     this.lives = 3;
     this.powerups = [];
     this.coins = 0;
@@ -695,10 +695,10 @@ class Game {
       );
     };
     document.getElementById("difficulty").onchange = () => {
-      this.Da = +document.getElementById("difficulty").value;
-      document.getElementById("width").value = this.od[this.Da].width;
-      document.getElementById("height").value = this.od[this.Da].height;
-      document.getElementById("mines").value = this.Bd[this.Da];
+      this.difficulty = +document.getElementById("difficulty").value;
+      document.getElementById("width").value = this.od[this.difficulty].width;
+      document.getElementById("height").value = this.od[this.difficulty].height;
+      document.getElementById("mines").value = this.Bd[this.difficulty];
     };
   }
   resizeWindow() {
@@ -741,7 +741,7 @@ class Game {
       var c = this.Qe[2];
 
       let mapWidth = this.adventure?.level < 1 ? 18 : this.Aa.width,
-      mapHeight = this.adventure?.level < 1 ? 14 : this.Aa.height;
+        mapHeight = this.adventure?.level < 1 ? 14 : this.Aa.height;
 
       this.qc = new Rectangle(
         this.canvas.offsetWidth,
@@ -760,13 +760,10 @@ class Game {
       );
       this.canvas.width = this.qc.width * b;
       this.canvas.height = this.qc.height * b;
-      console.log(this.qc);
       this.cellSize *= b;
       this.Ca = new Rectangle(
         Math.ceil((this.canvas.width - mapWidth * this.cellSize) / 2),
-        Math.ceil(
-          (this.canvas.height + 60 - mapHeight * this.cellSize) / 2,
-        ),
+        Math.ceil((this.canvas.height + 60 - mapHeight * this.cellSize) / 2),
       );
       this.buttonRadius = Math.max(25, this.cellSize / 2);
 
@@ -851,9 +848,9 @@ class Game {
     if (willShow && this.didWin && this.adventure) {
       this.adventure.coins = this.coins;
       this.adventure.powerups = this.powerups;
-      console.log(this.adventure.level, this.adventure.lastLevel);
-      !this.adventure.endless ? this.adventure.lastLevel++ : this.adventure.level++;
-      console.log(this.adventure.level, this.adventure.lastLevel);
+      !this.adventure.endless
+        ? this.adventure.lastLevel++
+        : this.adventure.level++;
     }
   }
   checkButtons(clientX, clientY) {
@@ -893,10 +890,10 @@ class Game {
             cellsDug: this.oa[g.x][g.y].mineCount,
             totalValue: this.oa[g.x][g.y].value,
           });
-          this.Da = this.oa[g.x][g.y].value;
+          this.difficulty = this.oa[g.x][g.y].value;
         }
       }
-    }  else if (this.adventure?.level < 1) {
+    } else if (this.adventure?.level < 1) {
       var g = this.getCellFromPixelPosition(clientX, clientY);
       if (g !== null && this.oa[g.x][g.y]._isClickable) {
         //this.adventure.lastLevel++;
@@ -980,10 +977,10 @@ class Game {
           this.endGame();
           clientX = this.Mb;
           if (
-            this.highScores[this.Da] < 0 ||
-            clientX < this.highScores[this.Da]
+            this.highScores[this.difficulty] < 0 ||
+            clientX < this.highScores[this.difficulty]
           )
-            this.highScores[this.Da] = clientX;
+            this.highScores[this.difficulty] = clientX;
           this.Ea.push(
             (0, this.SET_TIMEOUT)(() => {
               this.NPE();
@@ -1148,7 +1145,12 @@ class Game {
     this.playSound("RESET_TEN");
   }
   Xg() {
-    if (this.didWin && this.adventure && !this.adventure.endless && this.adventure.level > 0) {
+    if (
+      this.didWin &&
+      this.adventure &&
+      !this.adventure.endless &&
+      this.adventure.level > 0
+    ) {
       //this.adventure.lastLevel = this.adventure.level - 1;
       this.adventure.level = 0;
     }
@@ -2160,7 +2162,12 @@ class Game {
     }
   }
   resetState() {
-    this.cameraPan = new Point(this.adventure && !this.adventure?.endless ? (this.adventure.lastLevel - 1) * this.cellSize * -6 : 0, 0);
+    this.cameraPan = new Point(
+      this.adventure && !this.adventure?.endless && this.adventure?.level < 1
+        ? (this.adventure.lastLevel - 1) * this.cellSize * -6
+        : 0,
+      0,
+    );
     this.cameraZoom = 1;
     this.powerups = this.adventure ? this.adventure.powerups : this.powerups;
     this.coins = this.adventure ? this.adventure.coins : this.coins;
@@ -2186,7 +2193,7 @@ class Game {
     this.createGrid();
     //setHtmlDisplays(this);
     this.APE();
-    //this.totalMineCount = this.Bd[this.Da];
+    //this.totalMineCount = this.Bd[this.difficulty];
     this.lives = 3;
     this.Tk = this.didWin = this.Ij = this.startedGame = false;
     this.flagCount = this.Ao = this.Mb = this.Va = 0;
@@ -2283,12 +2290,14 @@ class Game {
         if (noReset && chipOthers && this.oa[b][c].cellDug) {
           this.chipAwayCell({ x: b, y: c }, false, true);
         }
-        this.oa[b][c] = this.newCell(this.oa[b]?.[c] ? { color: this.oa[b][c].color } : null);
+        this.oa[b][c] = this.newCell(
+          this.oa[b]?.[c] ? { color: this.oa[b][c].color } : null,
+        );
       }
     }
     this.cutGrid(this.cutout);
     if (this.adventure?.level < 1) {
-        this.createAdventureMap();
+      this.createAdventureMap();
     }
   };
   isTileNine(b) {
@@ -2390,8 +2399,9 @@ class Game {
     var c =
         (b.equals(this.Ab) ||
           (this.IS_TITLE_SCREEN &&
-            (this.TITLE_SCREEN_PAGE === "endless" || this.TITLE_SCREEN_PAGE === "adventure") &&
-            this.Da === tile.value)) &&
+            (this.TITLE_SCREEN_PAGE === "endless" ||
+              this.TITLE_SCREEN_PAGE === "adventure") &&
+            this.difficulty === tile.value)) &&
         (!cellDug || tile.mineCount !== 0) &&
         tile.enabled,
       d =
@@ -2418,8 +2428,11 @@ class Game {
             -(this.Yb / 800) / 2,
           ))
         : (this.Ij && tile.FLb) ||
-          (this.bossIntro &&
-            ((c = (1 - (Date.now() - tile.mgd) / 600) * 0.85),
+          (((this.bossIntro &&
+            b.x === Math.floor(this.Aa.width / 2) &&
+            b.y === Math.floor(this.Aa.height / 2)) ||
+            tile.blink) &&
+            ((c = (1 - (Date.now() % 1000) / 600) * 0.85),
             c > 0 &&
               (this.context.fillStyle = this.darkenColor(
                 this.context.fillStyle,
@@ -2955,7 +2968,7 @@ class Game {
           break;
         case "adventure":
           drawText("Let's go on an adventure!", 8.5, 3);
-          drawText("There are ten stages,", 8.5, 4);
+          drawText("There are nine stages,", 8.5, 4);
           drawText("can you beat them?", 8.5, 5);
 
           drawText("DIFFICULTY", 8, 8);
@@ -3172,12 +3185,16 @@ class Game {
       buttonPosition.y,
       buttonDimensions.width,
       buttonDimensions.height,
-      5
+      5,
     );
     this.context.closePath();
     this.context.fill();
     this.context.fillStyle = "rgb(48, 48, 48)";
-    this.context.fillText("Menu", buttonPosition.x + buttonDimensions.width / 2 - 1, buttonPosition.y + buttonDimensions.height / 2 + 1);
+    this.context.fillText(
+      "Menu",
+      buttonPosition.x + buttonDimensions.width / 2 - 1,
+      buttonPosition.y + buttonDimensions.height / 2 + 1,
+    );
     this.context.setTransform(1, 0, 0, 1, this.Ca.width, this.Ca.height);
   }
   drawFinishPopup() {
@@ -3228,7 +3245,7 @@ class Game {
     this.context.fill();
     this.context.fillStyle = "#FFF";
     this.context.fillText(
-      this.didWin ? this.adventure ? "Continue" : "Play Again" : "Try Again",
+      this.didWin ? (this.adventure ? "Continue" : "Play Again") : "Try Again",
       startingX + totalWidth / 2,
       startingY + backgroundHeight + margin + buttonHeight / 2,
     );
@@ -3346,13 +3363,14 @@ class Game {
     this.adventure =
       this.MODE && this.MODE !== "free"
         ? {
-              episode: 0,
-              level: this.adventure?.level ?? (this.MODE !== "endless" ? 0 : 1),
-              lastLevel: this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 1 : 1),
-              powerups: [],
-              coins: this.adventure?.coins || 0,
-              endless: this.MODE === "endless",
-            }
+            episode: 0,
+            level: this.adventure?.level ?? (this.MODE !== "endless" ? 0 : 1),
+            lastLevel:
+              this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 1 : 1),
+            powerups: [],
+            coins: this.adventure?.coins || 0,
+            endless: this.MODE === "endless",
+          }
         : null;
   }
   setFreePlaySettings() {
@@ -3389,7 +3407,7 @@ class Game {
     return this.reset();
   }
   reset() {
-    Object.values(this.SOUNDS).forEach(sound => sound.pause());
+    Object.values(this.SOUNDS).forEach((sound) => sound.pause());
     this.totalPowerupCount = Math.ceil((this.Aa.width * this.Aa.height) / 50);
     this.setAdventureLevel();
     return this.Coa().then(() => {
@@ -3420,27 +3438,52 @@ class Game {
   }
   setAdventureLevel() {
     if (this.adventure) {
-      console.warn(this.adventure.level, this.adventure?.lastLevel);
-      let adventureLevel = this.adventure.level < 1 ? {
-          name: "Map",
-          level: 0,
-          lastLevel: this.adventure?.lastLevel,
-          mineCount: 0,
-          width: 60,
-          height: 14,
-          theme: 0,
-          isMap: true,
-        } : this.adventure.endless
-        ? this.getEndlessLevel(this.adventure, +this.Da)
-        : this.ADVENTURE_MAPS[this.adventure.episode][this.adventure.level - 1];
-      this.currentTheme = this.THEME_COLORS[adventureLevel.theme];
+      let map =
+        this.adventure.level < 1
+          ? {
+              name: "Map",
+              level: 0,
+              lastLevel: this.adventure?.lastLevel,
+              mineCount: 0,
+              width: 60,
+              height: 14,
+              theme: 0,
+              isMap: true,
+            }
+          : this.adventure.endless
+            ? this.getEndlessLevel(this.adventure, +this.difficulty)
+            : Object.assign(
+                {},
+                this.ADVENTURE_MAPS[this.adventure.episode][
+                  this.adventure.level - 1
+                ],
+              );
+      if (Array.isArray(map.width)) {
+        map.width = map.width[this.difficulty - 1];
+      }
+      if (Array.isArray(map.height)) {
+        map.height = map.height[this.difficulty - 1];
+      }
+      if (Array.isArray(map.mineCount)) {
+        map.mineCount = map.mineCount[this.difficulty - 1];
+      }
+      if (Array.isArray(map.mineDensity)) {
+        map.mineDensity = map.mineDensity[this.difficulty - 1];
+      }
+      console.log(map);
+      this.currentTheme = this.THEME_COLORS[map.theme];
       //document.querySelector(".NWJp1d").style.backgroundColor = this.currentTheme[6];
-      console.log(adventureLevel.name);
-      this.Aa = new Rectangle(adventureLevel.width, adventureLevel.height);
-      this.totalMineCount = adventureLevel.mineCount;
+      console.log(map.name);
+      this.Aa = new Rectangle(map.width, map.height);
+      if (map.mineDensity > 0) {
+        this.totalMineCount = Math.round(
+          map.mineDensity * (map.width * map.height),
+        );
+      } else {
+        this.totalMineCount = map.mineCount;
+      }
       this.totalPowerupCount =
-        adventureLevel.powerups ??
-        Math.ceil((this.Aa.width * this.Aa.height) / 50);
+        map.powerups ?? Math.ceil((this.Aa.width * this.Aa.height) / 50);
     }
   }
   createAdventureMap() {
@@ -3454,11 +3497,11 @@ class Game {
         let y = Math.floor(this.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
         let thisLevel = Math.max(this.adventure.lastLevel, 1);
         this.oa[x][y].cellDug = level < thisLevel;
-        this.oa[x][y].blink = true;
+        this.oa[x][y].blink = level === thisLevel;
         this.oa[x][y].mgd = 0;
         this.oa[x][y]._isClickable = level === thisLevel;
         let neighbors = this.getRealCellNeighbors(new Point(x, y));
-        neighbors.forEach((pos) => this.oa[pos.x][pos.y].cellDug = true);
+        neighbors.forEach((pos) => (this.oa[pos.x][pos.y].cellDug = true));
       }
       cell.cellDug = true;
       cell.isRoad = true;
