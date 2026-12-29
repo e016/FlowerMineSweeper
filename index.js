@@ -3500,6 +3500,9 @@ class Game {
         this.oa[x][y].blink = level === thisLevel;
         this.oa[x][y].mgd = 0;
         this.oa[x][y]._isClickable = level === thisLevel;
+        if (level < thisLevel) {
+          this.oa[x][y].value = Math.floor(x / 6);
+        }
         let neighbors = this.getRealCellNeighbors(new Point(x, y));
         neighbors.forEach((pos) => (this.oa[pos.x][pos.y].cellDug = true));
       }
