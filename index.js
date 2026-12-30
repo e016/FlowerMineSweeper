@@ -377,22 +377,22 @@ class Game {
       {
         name: "Sun's Set",
         mineDensity: [0.125, 0.15, 0.163, 0.19, 0.193],
-        width: 16,
-        height: 13,
+        width: [14, 15, 15, 15, 16],
+        height: [12, 12, 12, 13, 13],
         powerups: 3,
         theme: 3,
       },
       {
         name: "Midnight Gardening",
-        mineDensity: [0.16, 0.17, 0.18, 0.19, 0.2],
-        width: 20,
-        height: 16,
+        mineDensity: [0.14, 0.16, 0.17, 0.195, 0.205],
+        width: [16, 17, 18, 19, 20],
+        height: [13, 14, 15, 16, 16],
         powerups: 3,
         theme: 3,
       },
       {
         name: "????SWEEPER",
-        mineCount: 40,
+        mineCount: 50,
         width: 18,
         height: 14,
         powerups: 0,
@@ -673,15 +673,19 @@ class Game {
       Math.floor(this.Aa.width / 2),
       Math.floor(this.Aa.height / 2),
     );
+    this.nine = false;
     this.nineRotationDelta = 0;
     this.nineScale = 0;
-    this.lastTenClicked = 0;
-    this.tenTimer = 0;
     this.nineRotation = 0;
-    this.MODE = "";
-
-    this.bossBattle = this.nine || this.ten;
+    this.ten = false;
+    this.tenTimer = 0;
+    this.lastTenClicked = 0;
+    this.eleven = false;
+    
+    this.bossBattle = this.nine || this.ten || this.eleven;
     this.bossIntro = this.bossBattle;
+
+    this.MODE = "";
     //(this.Yf(), this.Ne());
     this.Ne();
     this.resetState();
@@ -2189,7 +2193,7 @@ class Game {
     this.lastTenClicked = 0;
     this.tenTimer = 0;
     this.nineRotation = 0;
-    this.bossBattle = this.nine || this.ten;
+    this.bossBattle = this.nine || this.ten || this.eleven;
     this.bossIntro = this.bossBattle;
     this.clearMobileSelectedTile();
     for (let a = 0; a < this.Ea.length; a++) window.clearTimeout(this.Ea[a]);
@@ -3389,6 +3393,7 @@ class Game {
     this.specialFx = !!document.getElementById("specialFx").checked;
     this.nine = !!document.getElementById("nine").checked;
     this.ten = !!document.getElementById("ten").checked;
+    this.eleven = !!document.getElementById("eleven")?.checked;
     this.doubleMines = +document.getElementById("doublemines").value / 100;
     this.antiMines = +document.getElementById("antimines").value / 100;
     this.reset();
@@ -3408,6 +3413,7 @@ class Game {
     this.Aa = this.od[2];
     this.nine = false;
     this.ten = false;
+    this.eleven = false;
     return this.reset();
   }
   reset() {
@@ -3451,7 +3457,9 @@ class Game {
               mineCount: 0,
               width: 60,
               height: 14,
-              theme: 0,
+              theme: this.adventure?.lastLevel < 1 ? 0 : (this.ADVENTURE_MAPS[this.adventure.episode][
+                  Math.max(this.adventure.lastLevel - 1, 0)
+                ]?.theme || 0),
               isMap: true,
             }
           : this.adventure.endless
@@ -3486,6 +3494,9 @@ class Game {
       } else {
         this.totalMineCount = map.mineCount;
       }
+      this.nine = map.nine;
+      this.ten = map.ten;
+      this.eleven = map.eleven;
       this.totalPowerupCount =
         map.powerups ?? Math.ceil((this.Aa.width * this.Aa.height) / 50);
     }
