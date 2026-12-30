@@ -857,6 +857,7 @@ class Game {
     if (willShow && this.didWin && this.adventure) {
       this.adventure.coins = this.coins;
       this.adventure.powerups = this.powerups;
+      this.adventure.lives = this.lives;
       !this.adventure.endless
         ? this.adventure.lastLevel++
         : this.adventure.level++;
@@ -1162,7 +1163,13 @@ class Game {
       this.adventure.level > 0
     ) {
       //this.adventure.lastLevel = this.adventure.level - 1;
+      if (this.adventure?.level === 9) {
+        return this.toMenu("endAdventure1");
+      }
       this.adventure.level = 0;
+    }
+    if (this.adventure && !this.adventure.endless && this.adventure.level > 0) {
+      return this.toMenu("endAdventure2");
     }
     return this.reset();
   }
@@ -2194,6 +2201,7 @@ class Game {
     this.cameraZoom = 1;
     this.powerups = this.adventure ? this.adventure.powerups : this.powerups;
     this.coins = this.adventure ? this.adventure.coins : this.coins;
+    this.lives = this.adventure ? this.adventure.lives : 3;
     this.maxTime = 0;
     this.ninePosition = new Point(
       Math.floor(this.Aa.width / 2),
@@ -2217,7 +2225,6 @@ class Game {
     //setHtmlDisplays(this);
     this.APE();
     //this.totalMineCount = this.Bd[this.difficulty];
-    this.lives = 3;
     this.Tk = this.didWin = this.Ij = this.startedGame = false;
     this.flagCount = this.Ao = this.Mb = this.Va = 0;
     this.Sa =
@@ -2755,7 +2762,7 @@ class Game {
     let symbolRightMargin = 3 * ratio;
     let textWidth = 60 * ratio;
     let imageStartY = 30 * ratio - symbolHeight / 2;
-    let totalWidth = symbolWidth * 4 + symbolRightMargin * 4 + textWidth * 4;
+    let totalWidth = symbolWidth * 3 + symbolRightMargin * 3 + textWidth * 3;
     let powerupButtonWidth = 96 * ratio;
     let left = this.canvas.width / 2 - totalWidth / 2;
 
@@ -2771,7 +2778,7 @@ class Game {
       symbolHeight,
     );
     left += symbolWidth + symbolRightMargin;
-    this.context.fillText(this.getDisplayValue(this.lives, true), left, 32 * ratio);
+    this.context.fillText(this.IS_TITLE_SCREEN ? "\u2013\u2013\u2013" : Math.max(this.lives, 0), left, 32 * ratio);
     left += textWidth;
     this.context.drawImage(
       this.FLAG_ICON,
@@ -2812,16 +2819,6 @@ class Game {
       left,
       32 * ratio,
     );
-    left += textWidth;
-    this.context.drawImage(
-      this.COINS_ICON,
-      left,
-      imageStartY,
-      symbolWidth,
-      symbolHeight,
-    );
-    left += symbolWidth + symbolRightMargin;
-    this.context.fillText(this.getDisplayValue(this.coins), left, 32 * ratio);
     left += textWidth;
 
     this.context.setTransform(1, 0, 0, 1, this.Ca.width, this.Ca.height);
@@ -2999,6 +2996,16 @@ class Game {
           drawText("DIFFICULTY", 8, 8);
           drawText("PLAY", 15, 12);
           break;
+        case "endAdventure1":
+          drawText("YOU DID IT!", 8.5, 3.8);
+          drawText("But don't rest just yet...", 8.5, 4.8);
+          drawText("Nine shall return soon!!", 8.5, 5.8);
+          drawText("FINISH", 8.5, 11.8);
+        case "endAdventure2":
+          drawText("YOU LOST!", 8.5, 3.8);
+          drawText("But don't worry...", 8.5, 4.8);
+          drawText("You can try again!!", 8.5, 5.8);
+          drawText("FINISH", 8.5, 11.8);
       }
     }
     this.context.globalCompositeOperation = "lighter";
@@ -3273,7 +3280,7 @@ class Game {
     this.context.fill();
     this.context.fillStyle = "#FFF";
     this.context.fillText(
-      this.didWin ? (this.adventure ? "Continue" : "Play Again") : "Try Again",
+      this.adventure ? "Continue" : this.didWin ? "Play Again" : "Try Again",
       startingX + totalWidth / 2,
       startingY + backgroundHeight + margin + buttonHeight / 2,
     );
@@ -3378,6 +3385,18 @@ class Game {
             }
           }
           break;
+        case "endAdventure1":
+        case "endAdventure2":
+          for (let b = 1; b < 17; b++) {
+            for (let c = 4; c < 7; c++) {
+              this.digTileForTitleSceen(b, c, 0);
+            }
+          }
+          this.digTileForTitleSceen(7, 12, 0, "main");
+          this.digTileForTitleSceen(8, 12, 0, "main");
+          this.digTileForTitleSceen(9, 12, 0, "main");
+          this.digTileForTitleSceen(10, 12, 0, "main");
+          break;
       }
     }
   }
@@ -3397,6 +3416,7 @@ class Game {
               this.adventure?.lastLevel ?? (this.MODE !== "endless" ? 1 : 1),
             powerups: [],
             coins: this.adventure?.coins || 0,
+            lives: this.adventure?.lives ?? 6,
             endless: this.MODE === "endless",
           }
         : null;
@@ -3424,12 +3444,12 @@ class Game {
     this.powerups = this.powerups.filter((e, t) => t !== i);
     this.powerup = item;
   }
-  toMenu() {
+  toMenu(page) {
     // this.Ij && _.fw(this.Ja("returnToMenu").el());
     this.MODE = "";
     this.adventure = null;
     this.IS_TITLE_SCREEN = true;
-    this.TITLE_SCREEN_PAGE = "main";
+    this.TITLE_SCREEN_PAGE = page || "main";
     this.Aa = this.od[2];
     this.nine = false;
     this.ten = false;
@@ -3438,7 +3458,7 @@ class Game {
   }
   reset() {
     Object.values(this.SOUNDS).forEach((sound) => sound.pause());
-    this.totalPowerupCount = Math.ceil((this.Aa.width * this.Aa.height) / 50);
+    this.totalPowerupCount = 0;
     this.setAdventureLevel();
     return this.Coa().then(() => {
       this.resetState();
@@ -3520,8 +3540,6 @@ class Game {
       this.nine = map.nine;
       this.ten = map.ten;
       this.eleven = map.eleven;
-      this.totalPowerupCount =
-        map.powerups ?? Math.ceil((this.Aa.width * this.Aa.height) / 50);
     }
   }
   createAdventureMap() {
