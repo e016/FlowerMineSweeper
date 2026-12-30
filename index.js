@@ -760,8 +760,8 @@ class Game {
               a.resolve();
               return;
             }*/
-      var d = this.qc.width - 60 - 40;
-      let e = this.qc.height - 60 - 40;
+      var d = this.qc.width - 60 * b - 40;
+      let e = this.qc.height - 60 * b - 40;
       c = (d * e) / c;
       this.cellSize = Math.min(
         Math.floor(d / mapWidth),
@@ -772,7 +772,7 @@ class Game {
       this.cellSize *= b;
       this.Ca = new Rectangle(
         Math.ceil((this.canvas.width - mapWidth * this.cellSize) / 2),
-        Math.ceil((this.canvas.height + 60 - mapHeight * this.cellSize) / 2),
+        Math.ceil((this.canvas.height + 60 * b - mapHeight * this.cellSize) / 2),
       );
       this.buttonRadius = Math.max(25, this.cellSize / 2);
 
@@ -2736,23 +2736,24 @@ class Game {
       this.context.setTransform(1, 0, 0, 1, this.Ca.width, this.Ca.height));
   }
   renderTopBar() {
+    let ratio = this.getDevicePixelRatio();
     this.context.setTransform(1, 0, 0, 1, 0, 0);
     this.context.fillStyle = this.currentTheme[7];
-    this.context.fillRect(0, 0, this.canvas.width, 60);
+    this.context.fillRect(0, 0, this.canvas.width, 60 * ratio);
 
-    let symbolWidth = 38;
-    let symbolHeight = 38;
-    let symbolRightMargin = 3;
-    let textWidth = 60;
-    let imageStartY = 30 - symbolHeight / 2;
+    let symbolWidth = 38 * ratio;
+    let symbolHeight = 38 * ratio;
+    let symbolRightMargin = 3 * ratio;
+    let textWidth = 60 * ratio;
+    let imageStartY = 30 * ratio - symbolHeight / 2;
     let totalWidth = symbolWidth * 4 + symbolRightMargin * 4 + textWidth * 4;
-    let powerupButtonWidth = 96;
+    let powerupButtonWidth = 96 * ratio;
     let left = this.canvas.width / 2 - totalWidth / 2;
 
     this.context.fillStyle = "#FFF";
     this.context.textAlign = "left";
     this.context.textBaseline = "middle";
-    this.context.font = "20px Roboto";
+    this.context.font = `${20 * ratio}px Roboto`;
     this.context.drawImage(
       this.HEART_ICON,
       left,
@@ -2761,7 +2762,7 @@ class Game {
       symbolHeight,
     );
     left += symbolWidth + symbolRightMargin;
-    this.context.fillText(this.getDisplayValue(this.lives), left, 32);
+    this.context.fillText(this.getDisplayValue(this.lives), left, 32 * ratio);
     left += textWidth;
     this.context.drawImage(
       this.FLAG_ICON,
@@ -2774,7 +2775,7 @@ class Game {
     this.context.fillText(
       this.getDisplayValue(this.totalMineCount - this.flagCount),
       left,
-      32,
+      32 * ratio,
     );
     left += textWidth;
     if (this.maxTime) {
@@ -2783,7 +2784,7 @@ class Game {
         left,
         0,
         symbolWidth + symbolRightMargin + textWidth,
-        60,
+        60 * ratio,
       );
       this.context.fillStyle = "#FFF";
     }
@@ -2800,7 +2801,7 @@ class Game {
         (this.maxTime ? this.maxTime - this.Mb : this.Mb) / 1000,
       ),
       left,
-      32,
+      32 * ratio,
     );
     left += textWidth;
     this.context.drawImage(
@@ -2811,7 +2812,7 @@ class Game {
       symbolHeight,
     );
     left += symbolWidth + symbolRightMargin;
-    this.context.fillText(this.getDisplayValue(this.coins), left, 32);
+    this.context.fillText(this.getDisplayValue(this.coins), left, 32 * ratio);
     left += textWidth;
 
     this.context.setTransform(1, 0, 0, 1, this.Ca.width, this.Ca.height);
@@ -3024,7 +3025,7 @@ class Game {
     this.context.fillRect(0, 0, this.canvas.width, this.Ca.height);
     this.context.fillRect(
       0,
-      this.canvas.height - this.Ca.height + 60,
+      this.canvas.height - this.Ca.height + 60 * this.getDevicePixelRatio(),
       this.canvas.width,
       this.Ca.height,
     );
@@ -3183,23 +3184,25 @@ class Game {
     this.popupTimer > 0 && this.drawFinishPopup();
   }
   drawMenuButton() {
+    let ratio = this.getDevicePixelRatio();
     this.context.setTransform(1, 0, 0, 1, 0, 0);
 
-    let buttonDimensions = new Rectangle(56, 30);
-    let buttonPosition = new Point(20, 15);
+    let buttonDimensions = new Rectangle(56 * ratio, 30 * ratio);
+    let buttonPosition = new Point(20 * ratio, 15 * ratio);
     this.MENU_BUTTON_POS = buttonPosition;
+    this.MENU_BUTTON_DIMENSIONS = buttonDimensions;
 
     this.context.fillStyle = "#FFF";
     this.context.textAlign = "center";
     this.context.textBaseline = "middle";
-    this.context.font = "bold 15px Roboto";
+    this.context.font = `bold ${15 * ratio}px Roboto`;
     this.context.beginPath();
     this.context.roundRect(
       buttonPosition.x,
       buttonPosition.y,
       buttonDimensions.width,
       buttonDimensions.height,
-      5,
+      5 * ratio,
     );
     this.context.closePath();
     this.context.fill();
@@ -3212,21 +3215,22 @@ class Game {
     this.context.setTransform(1, 0, 0, 1, this.Ca.width, this.Ca.height);
   }
   drawFinishPopup() {
+    const ratio = this.getDevicePixelRatio();
     this.context.setTransform(1, 0, 0, 1, 0, 0);
     this.context.fillStyle = "#000";
     this.context.globalAlpha = this.popupTimer / 1000;
     this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.context.globalAlpha = this.popupTimer / 500;
-    let margin = 8;
-    let totalWidth = 300;
-    let backgroundHeight = 225;
-    let buttonHeight = 64;
+    let margin = 8 * ratio;
+    let totalWidth = 300 * ratio;
+    let backgroundHeight = 225 * ratio;
+    let buttonHeight = 64 * ratio;
     let startingX = this.canvas.width / 2 - totalWidth / 2;
     let startingY = (backgroundHeight + margin + buttonHeight) / 2;
 
     let image = this.didWin ? this.WIN_IMAGE : this.LOSE_IMAGE;
-    let imageHeight = 208 / 1.5;
+    let imageHeight = 208 / 1.5 * ratio;
 
     this.context.fillStyle = "#4dc1f9";
     this.context.fillRect(startingX, startingY, totalWidth, backgroundHeight);
@@ -3240,7 +3244,7 @@ class Game {
 
     this.context.textAlign = "center";
     this.context.textBaseline = "middle";
-    this.context.font = "20px Roboto";
+    this.context.font = `${20 * ratio}px Roboto`;
 
     this.context.fillStyle = "#4a752c";
     this.context.beginPath();
@@ -3249,7 +3253,7 @@ class Game {
       startingY + backgroundHeight + margin,
       totalWidth,
       buttonHeight,
-      8,
+      8 * ratio,
     );
     this.TRY_AGAIN_BUTTON_POS = new Point(
       startingX,
@@ -3266,7 +3270,7 @@ class Game {
 
     let middle = startingY + backgroundHeight / 2 - 30;
     this.context.textAlign = "left";
-    this.context.font = "28px Roboto";
+    this.context.font = `${28 * ratio}px Roboto`;
     this.context.drawImage(this.CLOCK_ICON, startingX + 40, middle, 60, 60);
     this.context.fillText(
       Math.floor(this.Mb) / 1000,
