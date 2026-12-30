@@ -1253,6 +1253,9 @@ class Game {
         this.nineRotationDelta += 0.009 * a;
       }
       this.nineRotation += this.nineRotationDelta;
+      if (this.nine && !this.bossIntro) {
+        this.nineScale = Math.min(this.nineScale + 0.1 * a, 1)
+      }
       this.specialFx &&
         this.glowParticles.length < 60 &&
         this.glowParticles.push({
@@ -1593,19 +1596,24 @@ class Game {
             Math.random() * 4000 + 2000,
           ),
         );
-        this.Ea.push(
-          (0, this.SET_TIMEOUT)(() => {
-            this.bossIntro = false;
-            this.maxTime = 199000;
-          }, 4000 + 2000),
-        );
-        this.Ea.push(
-          (0, this.SET_TIMEOUT)(() => {
-            this.bossIntro = false;
-            this.maxTime = 199000;
-          }, 8000),
-        );
       });
+      this.Ea.push(
+        (0, this.SET_TIMEOUT)(() => {
+          this.oa[this.ninePosition.x][this.ninePosition.y].cellDug = true;
+          this.oa[this.ninePosition.x][this.ninePosition.y].isMine = true;
+          this.oa[this.ninePosition.x][this.ninePosition.y].FLb = true;
+          this.oa[this.ninePosition.x][this.ninePosition.y].mgd = Date.now();
+          this.chipAwayCell(this.ninePosition, true);
+          this.$PE(this.ninePosition);
+          this.playMineSound();
+        }, 7000),
+      );
+      this.Ea.push(
+        (0, this.SET_TIMEOUT)(() => {
+          this.bossIntro = false;
+          this.maxTime = 199000;
+        }, 8000),
+      );
     } else if (number == 10) {
       this.SOUNDS.TEN_INTRO.currentTime = 0;
       this.SOUNDS.TEN_INTRO.play();
@@ -2191,7 +2199,7 @@ class Game {
       Math.floor(this.Aa.width / 2),
       Math.floor(this.Aa.height / 2),
     );
-    this.nineRotationDelta = 0;
+    this.nineRotationDelta = 0.4;
     this.nineScale = 0;
     this.tenPosition = new Point(
       Math.floor(this.Aa.width / 2),
@@ -2374,9 +2382,9 @@ class Game {
       b,
       !c.enabled
         ? "DISABLED"
-        : isNine || isTen
+        : isTen
           ? "ADJACENT"
-          : (c.isMine && c.cellDug && !c.flagCount) || isAdjacentNine
+          : (c.isMine && c.cellDug && !c.flagCount) || isAdjacentNine || isNine
             ? "DETONATED_MINE"
             : c.flagCount
               ? !c.isMine && this.Tk
@@ -2445,7 +2453,7 @@ class Game {
         : (this.Ij && tile.FLb) ||
           (((this.bossIntro &&
             b.x === Math.floor(this.Aa.width / 2) &&
-            b.y === Math.floor(this.Aa.height / 2)) ||
+            b.y === Math.floor(this.Aa.height / 2) && !cellDug) ||
             tile.blink) &&
             ((c = (1 - (Date.now() % 1000) / 600) * 0.85),
             c > 0 &&
@@ -2891,6 +2899,7 @@ class Game {
         (this.ninePosition.y + 0.5) * this.cellSize,
       );
       this.context.rotate((this.nineRotation * Math.PI) / 180);
+      this.context.scale(this.nineScale, this.nineScale);
       this.context.drawImage(
         this.NINE_FLOWER,
         -flowerSize / 2,
