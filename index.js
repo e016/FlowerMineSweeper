@@ -1197,6 +1197,8 @@ class Game {
           this.cameraPan.x -= 5;
         }
         this.keepBoardInBounds();
+      } else if (this.adventure && this.adventure?.level < 1) {
+         this.cameraPan.x = Math.max(this.cameraPan.x - 2, Math.max(this.adventure.lastLevel - 2, 0) * this.cellSize * -6)
       }
       if (this.pixelPosition) {
         this.Ab = this.getCellFromPixelPosition(
@@ -2172,7 +2174,7 @@ class Game {
   resetState() {
     this.cameraPan = new Point(
       this.adventure && !this.adventure?.endless && this.adventure?.level < 1
-        ? (this.adventure.lastLevel - 1) * this.cellSize * -6
+        ? Math.min(((this.adventure.lastLevel - 3) * this.cellSize * -6), 0)
         : 0,
       0,
     );
@@ -3521,6 +3523,13 @@ class Game {
         }
         let neighbors = this.getRealCellNeighbors(new Point(x, y));
         neighbors.forEach((pos) => (this.oa[pos.x][pos.y].cellDug = true));
+        if (x % 12 === 0) {
+          this.oa[x][y + 2].cellDug = true;
+          this.oa[x][y + 2].isRoad = true;
+        } else {
+          this.oa[x][y - 2].cellDug = true;
+          this.oa[x][y - 2].isRoad = true;
+        }
       }
       cell.cellDug = true;
       cell.isRoad = true;
