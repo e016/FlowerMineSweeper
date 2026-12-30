@@ -863,6 +863,7 @@ class Game {
     }
   }
   checkButtons(clientX, clientY) {
+    let ratio = this.getDevicePixelRatio();
     if (this.TRY_AGAIN_BUTTON_POS && this.showingFinishPopup) {
       let x = this.TRY_AGAIN_BUTTON_POS.x;
       let y = this.TRY_AGAIN_BUTTON_POS.y;
@@ -3189,7 +3190,7 @@ class Game {
 
     let buttonDimensions = new Rectangle(56 * ratio, 30 * ratio);
     let buttonPosition = new Point(20 * ratio, 15 * ratio);
-    this.MENU_BUTTON_POS = buttonPosition;
+    this.MENU_BUTTON_POS = new Point(20, 15);
     this.MENU_BUTTON_DIMENSIONS = buttonDimensions;
 
     this.context.fillStyle = "#FFF";
@@ -3256,8 +3257,8 @@ class Game {
       8 * ratio,
     );
     this.TRY_AGAIN_BUTTON_POS = new Point(
-      startingX,
-      startingY + backgroundHeight + margin,
+      startingX / ratio,
+      (startingY + backgroundHeight + margin) / ratio,
     );
     this.context.closePath();
     this.context.fill();
@@ -3271,11 +3272,11 @@ class Game {
     let middle = startingY + backgroundHeight / 2 - 30;
     this.context.textAlign = "left";
     this.context.font = `${28 * ratio}px Roboto`;
-    this.context.drawImage(this.CLOCK_ICON, startingX + 40, middle, 60, 60);
+    this.context.drawImage(this.CLOCK_ICON, startingX + 40 * ratio, middle, 60 * ratio, 60 * ratio);
     this.context.fillText(
       Math.floor(this.Mb) / 1000,
-      startingX + 40 + 60 + 10,
-      middle + 35,
+      startingX + 40 * ratio + 60 * ratio + 10 * ratio,
+      middle + 35 * ratio,
     );
 
     this.context.globalAlpha = 1;
