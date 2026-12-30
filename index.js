@@ -338,7 +338,7 @@ class Game {
       },
       {
         name: "Greenhouse",
-        mineDensity: [0.05, 0.07, 0.08, 0.09, 0.10],
+        mineDensity: [0.05, 0.07, 0.08, 0.09, 0.1],
         width: [8, 8, 9, 10, 11],
         height: [8, 8, 9, 9, 10],
         powerups: 1,
@@ -385,7 +385,7 @@ class Game {
       {
         name: "Midnight Gardening",
         mineDensity: [0.14, 0.16, 0.17, 0.195, 0.205],
-        width: [16, 17, 18, 19, 20],
+        width: [15, 16, 17, 18, 19],
         height: [13, 14, 15, 16, 16],
         powerups: 3,
         theme: 3,
@@ -483,7 +483,9 @@ class Game {
     this.Qe[3] = 360;
     this.keysPressed = {};
     this.isMobile()
-      ? (this.canvas.addEventListener("touchstart", (b) => this._onTouchClick(b)),
+      ? (this.canvas.addEventListener("touchstart", (b) =>
+          this._onTouchClick(b),
+        ),
         this.canvas.addEventListener("touchmove", (b) => {
           this.closed ||
             (b.preventDefault(),
@@ -503,7 +505,9 @@ class Game {
           new window.ResizeObserver(() => {
             this.resizeWindow();
           }).observe(this.canvas))
-      : (this.canvas.addEventListener("mousedown", (b) => this._onMouseClick(b)),
+      : (this.canvas.addEventListener("mousedown", (b) =>
+          this._onMouseClick(b),
+        ),
         this.canvas.addEventListener("mouseup", (b) => {
           this.closed ||
             (b.preventDefault(),
@@ -681,7 +685,7 @@ class Game {
     this.tenTimer = 0;
     this.lastTenClicked = 0;
     this.eleven = false;
-    
+
     this.bossBattle = this.nine || this.ten || this.eleven;
     this.bossIntro = this.bossBattle;
 
@@ -973,32 +977,29 @@ class Game {
                     ? ((this.tenTimer = 0), this.moveTen(g))
                     : this.userDigCells(g)));
         this.checkIfWonGame();
-        
+
         this.Qc = 0;
         this.Lc = true;
       }
     }
   }
   checkIfWonGame() {
-    if (
-          this.countOpenCells() <= this.totalMineCount &&
-          !this.Ij
-        ) {
-          this.lastTenClicked = this.Mb;
-          this.tenTimer = 0;
-          this.didWin = true;
-          this.endGame();
-          if (
-            this.highScores[this.difficulty] < 0 ||
-            this.Mb < this.highScores[this.difficulty]
-          )
-            this.highScores[this.difficulty] = this.Mb;
-          this.Ea.push(
-            (0, this.SET_TIMEOUT)(() => {
-              this.NPE();
-            }, 800),
-          );
-        }
+    if (this.countOpenCells() <= this.totalMineCount && !this.Ij) {
+      this.lastTenClicked = this.Mb;
+      this.tenTimer = 0;
+      this.didWin = true;
+      this.endGame();
+      if (
+        this.highScores[this.difficulty] < 0 ||
+        this.Mb < this.highScores[this.difficulty]
+      )
+        this.highScores[this.difficulty] = this.Mb;
+      this.Ea.push(
+        (0, this.SET_TIMEOUT)(() => {
+          this.NPE();
+        }, 800),
+      );
+    }
   }
   NPE = function () {
     this.Wb = 0;
@@ -1198,7 +1199,10 @@ class Game {
         }
         this.keepBoardInBounds();
       } else if (this.adventure && this.adventure?.level < 1) {
-         this.cameraPan.x = Math.max(this.cameraPan.x - 2, Math.max(this.adventure.lastLevel - 2, 0) * this.cellSize * -6)
+        this.cameraPan.x = Math.max(
+          this.cameraPan.x - 2,
+          Math.max((game.adventure.lastLevel === 9 ? 13 : this.adventure.lastLevel) - 2, 0) * this.cellSize * -6,
+        );
       }
       if (this.pixelPosition) {
         this.Ab = this.getCellFromPixelPosition(
@@ -2174,7 +2178,7 @@ class Game {
   resetState() {
     this.cameraPan = new Point(
       this.adventure && !this.adventure?.endless && this.adventure?.level < 1
-        ? Math.min(((this.adventure.lastLevel - 3) * this.cellSize * -6), 0)
+        ? Math.min((this.adventure.lastLevel - 3) * this.cellSize * -6, 0)
         : 0,
       0,
     );
@@ -3457,11 +3461,14 @@ class Game {
               level: 0,
               lastLevel: this.adventure?.lastLevel,
               mineCount: 0,
-              width: 60,
+              width: 84,
               height: 14,
-              theme: this.adventure?.lastLevel < 1 ? 0 : (this.ADVENTURE_MAPS[this.adventure.episode][
-                  Math.max(this.adventure.lastLevel - 1, 0)
-                ]?.theme || 0),
+              theme:
+                this.adventure?.lastLevel < 1
+                  ? 0
+                  : this.ADVENTURE_MAPS[this.adventure.episode][
+                      Math.max(this.adventure.lastLevel - 1, 0)
+                    ]?.theme || 0,
               isMap: true,
             }
           : this.adventure.endless
@@ -3506,34 +3513,40 @@ class Game {
   createAdventureMap() {
     // create road
     // a.startedGame = true;
+
+    const createLevelPortal = (x) => {
+      level++;
+      let y = Math.floor(this.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
+      let thisLevel = Math.max(this.adventure.lastLevel, 1);
+      this.oa[x][y].cellDug = level < thisLevel;
+      this.oa[x][y].blink = level === thisLevel;
+      this.oa[x][y].mgd = 0;
+      this.oa[x][y]._isClickable = level === thisLevel;
+      if (level < thisLevel) {
+        this.oa[x][y].mineCount = 1;
+        this.oa[x][y].value = Math.floor(x / 6);
+      }
+      let neighbors = this.getRealCellNeighbors(new Point(x, y));
+      neighbors.forEach((pos) => (this.oa[pos.x][pos.y].cellDug = true));
+      if (x % 12 === 0) {
+        this.oa[x][y + 2].cellDug = true;
+        this.oa[x][y + 2].isRoad = true;
+      } else {
+        this.oa[x][y - 2].cellDug = true;
+        this.oa[x][y - 2].isRoad = true;
+      }
+    };
+
     let level = 0;
     for (let x = 0; x < this.Aa.width; x++) {
       let cell = this.oa[x][Math.floor(this.Aa.height / 2)];
-      if (x > 3 && x % 6 === 0) {
-        level++;
-        let y = Math.floor(this.Aa.height / 2) - (x % 12 === 0 ? 3 : -3);
-        let thisLevel = Math.max(this.adventure.lastLevel, 1);
-        this.oa[x][y].cellDug = level < thisLevel;
-        this.oa[x][y].blink = level === thisLevel;
-        this.oa[x][y].mgd = 0;
-        this.oa[x][y]._isClickable = level === thisLevel;
-        if (level < thisLevel) {
-          this.oa[x][y].mineCount = 1;
-          this.oa[x][y].value = Math.floor(x / 6);
-        }
-        let neighbors = this.getRealCellNeighbors(new Point(x, y));
-        neighbors.forEach((pos) => (this.oa[pos.x][pos.y].cellDug = true));
-        if (x % 12 === 0) {
-          this.oa[x][y + 2].cellDug = true;
-          this.oa[x][y + 2].isRoad = true;
-        } else {
-          this.oa[x][y - 2].cellDug = true;
-          this.oa[x][y - 2].isRoad = true;
-        }
+      if (x > 3 && x % 6 === 0 && Math.floor(x / 6) <= 8) {
+        createLevelPortal(x);
       }
       cell.cellDug = true;
       cell.isRoad = true;
     }
+    createLevelPortal(6 * 13);
   }
 }
 
