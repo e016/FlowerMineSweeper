@@ -330,7 +330,7 @@ class Game {
     [
       {
         name: "Flower Pot",
-        mineCount: [1, 2, 3, 4, 5],
+        mineDensity: [0.04, 0.05555, 0.06, 0.08, 0.09],
         width: [5, 6, 7, 7, 8],
         height: [5, 6, 7, 7, 8],
         powerups: 0,
@@ -338,7 +338,7 @@ class Game {
       },
       {
         name: "Greenhouse",
-        mineCount: [3, 5, 6, 6, 7],
+        mineDensity: [0.05, 0.07, 0.08, 0.09, 0.10],
         width: [8, 8, 9, 10, 11],
         height: [8, 8, 9, 9, 10],
         powerups: 1,
@@ -346,7 +346,7 @@ class Game {
       },
       {
         name: "First Customer",
-        mineDensity: [0.1, 0.12, 0.16, 0.17, 0.2],
+        mineDensity: [0.07, 0.09, 0.1, 0.11, 0.12],
         width: [10, 9, 12, 11, 13],
         height: [8, 7, 10, 9, 12],
         powerups: 1,
@@ -354,21 +354,21 @@ class Game {
       },
       {
         name: "Backyard's Revenge",
-        mineDensity: [0.11, 0.13, 0.16, 0.18, 0.2],
+        mineDensity: [0.1, 0.12, 0.14, 0.16, 0.17],
         width: [9, 10, 10, 11, 11],
         height: [12, 12, 13, 13, 14],
         theme: 1,
       },
       {
         name: "Lawnmower Paradise",
-        mineCount: [15, 17, 18, 20, 22],
+        mineDensity: [0.11, 0.13, 0.15, 0.17, 0.18],
         width: [12, 14, 12, 12, 13],
         height: [10, 12, 14, 15, 15],
         theme: 2,
       },
       {
         name: "Field Patio",
-        mineDensity: [0.13, 0.16, 0.18, 0.2, 0.22],
+        mineDensity: [0.12, 0.146, 0.156, 0.167, 0.182],
         width: [11, 11, 11, 11, 11],
         height: [13, 13, 13, 13, 13],
         powerups: 3,
@@ -376,15 +376,15 @@ class Game {
       },
       {
         name: "Sun's Set",
-        mineCount: 88,
-        width: 20,
-        height: 16,
+        mineDensity: [0.125, 0.15, 0.163, 0.19, 0.193],
+        width: 16,
+        height: 13,
         powerups: 3,
         theme: 3,
       },
       {
         name: "Midnight Gardening",
-        mineCount: 88,
+        mineDensity: [0.16, 0.17, 0.18, 0.19, 0.2],
         width: 20,
         height: 16,
         powerups: 3,
@@ -397,6 +397,7 @@ class Game {
         height: 14,
         powerups: 0,
         theme: 0,
+        nine: true,
       },
     ],
   ];
@@ -1009,7 +1010,7 @@ class Game {
               let e = 2 + Math.floor(Math.random() * 3),
                 f = [],
                 g = 0,
-                h = this.VPE(new Point(c, d));
+                h = this.cellCoordinateToPixelCoordinate(new Point(c, d));
               for (; f.length < e && g < 15; ) {
                 g++;
                 let k = this.cellSize / 8;
@@ -1107,7 +1108,7 @@ class Game {
   };
   throwAwayFlag = function (b, pastCount) {
     b = {
-      pos: this.VPE(b),
+      pos: this.cellCoordinateToPixelCoordinate(b),
       Fe: new Point(Math.random() * 2 * 10 - 10, Math.random() * -30),
       angle: 0,
       V_: Math.random() * 2 * 20 - 20,
