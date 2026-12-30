@@ -1134,8 +1134,8 @@ class Game {
     Math.abs(b.Fe.x) < 5 && (b.Fe.x = 5 * (b.Fe.x > 0 ? 1 : -1));
     this.ob.push(b);
   };
-  getDisplayValue(a) {
-    if (this.IS_TITLE_SCREEN) {
+  getDisplayValue(a, forceShow) {
+    if (this.IS_TITLE_SCREEN || (this.adventure?.level < 1 && !forceShow)) {
       return "\u2013\u2013\u2013";
     }
     if (a < 0) {
@@ -2771,7 +2771,7 @@ class Game {
       symbolHeight,
     );
     left += symbolWidth + symbolRightMargin;
-    this.context.fillText(this.getDisplayValue(this.lives), left, 32 * ratio);
+    this.context.fillText(this.getDisplayValue(this.lives, true), left, 32 * ratio);
     left += textWidth;
     this.context.drawImage(
       this.FLAG_ICON,
