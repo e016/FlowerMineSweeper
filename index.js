@@ -936,7 +936,14 @@ class Game {
         )))
       : (this.Ha = null);
   }
-  
+  HPE = function (b, c, d) {
+    var e = this.buttonRadius;
+    d === this.Ha && (e = this.buttonRadius * 0.75);
+    var a = this.getDevicePixelRatio();
+    return (
+      d !== null && Math.abs(d.x - b * a) <= e && Math.abs(d.y - c * a) <= e
+    );
+  };
   onClick(clientX, clientY) {
     this.checkButtons(clientX, clientY);
     var digging = this.leftClicking && !this.Sa,
@@ -977,14 +984,14 @@ class Game {
         this.isMobile()
           ? ((digging = false),
             this.Ba &&
-              (this.HPE(this, clientX, clientY, this.La)
-                ? (this.isNumberCellOpen(this, this.Ba)
-                    ? this.chordCells(this, this.Ba)
+              (this.HPE(clientX, clientY, this.La)
+                ? (this.isNumberCellOpen(this.Ba)
+                    ? this.chordCells(this.Ba)
                     : this.userDigCells(this.Ba),
                   (digging = true))
-                : this.HPE(this, clientX, clientY, this.Ma)
+                : this.HPE(clientX, clientY, this.Ma)
                   ? (this.placeFlag(this.Ba), (digging = true))
-                  : this.HPE(this, clientX, clientY, this.Ha) &&
+                  : this.HPE(clientX, clientY, this.Ha) &&
                     (digging = true)),
             digging ||
             !(this.bossIntro
@@ -1387,7 +1394,7 @@ class Game {
         this.Lc &&
         this.Ba &&
         this.Qc > 700 &&
-        ((this.Lc = false), placeFlag(this.Ba), this.clearMobileSelectedTile());
+        ((this.Lc = false), this.placeFlag(this.Ba), this.clearMobileSelectedTile());
       this.APE();
       //setHtmlDisplays(this);
       window.setTimeout(() => this.loop(Date.now()), 1000 / 60);
