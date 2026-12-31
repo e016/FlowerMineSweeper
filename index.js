@@ -826,8 +826,9 @@ class Game {
     this.closed ||
       (this.B5a(),
       a.target === this.canvas && a.preventDefault(),
-      (a = new Point(a.clientX, a.clientY - 60)),
-      this.onClick(a.x, a.y));
+      Array.from(a.touches).forEach((touch) => {
+        this.onClick(touch.clientX, touch.clientY)
+      }));
   }
   _onMouseClick(a) {
     this.closed ||
@@ -884,6 +885,58 @@ class Game {
       }
     }
   }
+  showMobileButtons () {
+    var b = this.Ba,
+      c = new Point(
+        b.x * this.cellSize + this.cellSize / 2,
+        b.y * this.cellSize + this.cellSize / 2,
+      ),
+      d = this.buttonRadius + Math.max(25, this.cellSize * 0.75),
+      e = Math.sqrt(2 * Math.pow(d, 2)),
+      f = b.x === 0,
+      g = b.y === 0,
+      h = this.oa[b.x][b.y].cellDug,
+      k = this.oa[b.x][b.y].flagCount,
+      l = this.getRealCellNeighbors(b),
+      surroundingFlags = 0,
+      q = 8 - l.length;
+    for (let r = 0; r < l.length; r++) {
+      let t = l[r];
+      (this.oa[t.x][t.y].flagCount || (this.isTileMine(t) && this.isCellDug(t))) &&
+        surroundingFlags++;
+      this.oa[t.x][t.y].cellDug && q++;
+    }
+    b =
+      surroundingFlags === this.oa[this.Ba.x][b.y].mineCount &&
+      surroundingFlags + q !== 8;
+    (!h && !k) || (h && b)
+      ? ((k = g ? Math.PI / 2 : (3 * Math.PI) / 2),
+        (this.La = new Point(
+          this.Ca.width + c.x + Math.cos(k) * d,
+          this.Ca.height + c.y + Math.sin(k) * d,
+        )))
+      : (this.La = null);
+    !h && this.startedGame
+      ? ((h = f ? 0 : Math.PI),
+        (this.Ma = new Point(
+          this.Ca.width + c.x + Math.cos(h) * d,
+          this.Ca.height + c.y + Math.sin(h) * d,
+        )))
+      : (this.Ma = null);
+    this.La !== null || this.Ma !== null
+      ? ((d = (5 * Math.PI) / 4),
+        f && g
+          ? (d = Math.PI / 4)
+          : f
+            ? (d = (7 * Math.PI) / 4)
+            : g && (d = (3 * Math.PI) / 4),
+        (this.Ha = new Point(
+          this.Ca.width + c.x + Math.cos(d) * e,
+          this.Ca.height + c.y + Math.sin(d) * e,
+        )))
+      : (this.Ha = null);
+  }
+  
   onClick(clientX, clientY) {
     this.checkButtons(clientX, clientY);
     var digging = this.leftClicking && !this.Sa,
@@ -892,7 +945,6 @@ class Game {
     if (this.IS_TITLE_SCREEN) {
       var g = this.getCellFromPixelPosition(clientX, clientY),
         role = this.oa[g.x][g.y].role;
-      if (digging) {
         if (role) {
           this.TITLE_SCREEN_PAGE = role;
           this.digUpTitleScreenPage();
@@ -903,7 +955,6 @@ class Game {
           });
           this.difficulty = this.oa[g.x][g.y].value;
         }
-      }
     } else if (this.adventure?.level < 1) {
       var g = this.getCellFromPixelPosition(clientX, clientY);
       if (g !== null && this.oa[g.x][g.y]._isClickable) {
