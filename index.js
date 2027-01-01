@@ -1222,11 +1222,13 @@ class Game {
     ) {
       //this.adventure.lastLevel = this.adventure.level - 1;
       if (this.adventure?.level === 9) {
+        this.adventure = null;
         return this.toMenu("endAdventure1");
       }
       this.adventure.level = 0;
     }
     if (this.adventure && !this.adventure.endless && this.adventure.level > 0) {
+      this.adventure = null;
       return this.toMenu("endAdventure2");
     }
     return this.reset();
